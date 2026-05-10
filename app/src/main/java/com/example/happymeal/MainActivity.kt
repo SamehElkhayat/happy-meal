@@ -1,6 +1,7 @@
 package com.example.happymeal
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -24,15 +25,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
+import com.example.happymeal.api.RetrofitInstance
 import com.example.happymeal.data.DataSource
 import com.example.happymeal.model.MealCategory
 import com.example.happymeal.ui.CategoryRow
 import com.example.happymeal.ui.theme.HappyMealTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        getCategories()
+
         setContent {
             HappyMealTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -40,6 +46,32 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
+            }
+        }
+    }
+
+    private fun getCategories() {
+        lifecycleScope.launch {
+
+            try {
+
+                val response = RetrofitInstance.api.getMealCategories()
+
+                if (response.isSuccessful) {
+
+                    response.body()?.categories?.forEach {
+
+                        Log.d("CATEGORY", it.strCategory)
+                        Log.d("IMAGE", it.strCategoryThumb)
+
+                    }
+
+                } else {
+                    Log.e("API_ERROR", response.message())
+
+                }
+            } catch (e: Exception) {
+                Log.e("EXCEPTION", e.message.toString())
             }
         }
     }

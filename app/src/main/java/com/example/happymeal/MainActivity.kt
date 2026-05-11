@@ -26,10 +26,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.happymeal.api.RetrofitInstance
 import com.example.happymeal.data.DataSource
 import com.example.happymeal.model.MealCategory
+import com.example.happymeal.model.MealViewModel
 import com.example.happymeal.ui.CategoryRow
+import com.example.happymeal.ui.MealsHomeScreen
 import com.example.happymeal.ui.theme.HappyMealTheme
 import kotlinx.coroutines.launch
 
@@ -42,8 +45,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             HappyMealTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CategoryRow(
-                        modifier = Modifier.padding(innerPadding)
+                    val viewModel: MealViewModel = viewModel()
+                    MealsHomeScreen(
+                        modifier = Modifier.padding(innerPadding),
+                        viewModel = viewModel
                     )
                 }
             }
